@@ -1,6 +1,6 @@
 # VectorScope
 
-A beautiful, interactive React web app that visualizes how a vector is expressed as a linear combination of basis vectors, with 2D/3D toggle and smooth animations.
+A beautiful, interactive React web app that visualizes how a vector is expressed as a linear combination of basis vectors, with 2D/3D toggle.
 
 ![VectorScope](https://img.shields.io/badge/React-18.2.0-blue)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-cyan)
@@ -26,12 +26,6 @@ A beautiful, interactive React web app that visualizes how a vector is expressed
   - Color-coded vectors for easy identification
   - Basis vectors: b₁ (blue), b₂ (green), b₃ (purple)
   - Target vector v (red)
-
-- **Step-by-Step Animations**
-  - GSAP-powered smooth transitions
-  - Shows how v is built as a linear combination
-  - Progress indicator for animation steps
-  - Reset and replay functionality
 
 - **Modern UI/UX**
   - Clean, minimalist Tailwind CSS design
