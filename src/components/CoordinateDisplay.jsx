@@ -1,5 +1,11 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             import React from 'react';
 
+// Helper function to format numbers without unnecessary trailing zeros
+function formatNumber(num) {
+  const fixed = num.toFixed(3);
+  return parseFloat(fixed).toString();
+}
+
 function CoordinateDisplay({ coordinates, is3D }) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
@@ -18,7 +24,7 @@ function CoordinateDisplay({ coordinates, is3D }) {
               <span key={i}>
                 {i > 0 && <span className="text-gray-500"> + </span>}
                 <span className="text-blue-600 dark:text-blue-400">
-                  {c.toFixed(3)}
+                  {formatNumber(c)}
                 </span>
                 <span className="text-sm text-gray-600 dark:text-gray-400">
                   b<sub>{i + 1}</sub>
@@ -40,7 +46,7 @@ function CoordinateDisplay({ coordinates, is3D }) {
                   {coordinates.map((c, i) => (
                     <div key={i} className="text-center">
                       <span className="text-lg font-mono font-semibold text-gray-900 dark:text-white">
-                        {c.toFixed(3)}
+                        {formatNumber(c)}
                       </span>
                     </div>
                   ))}

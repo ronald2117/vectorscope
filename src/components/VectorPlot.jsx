@@ -6,7 +6,24 @@ function VectorPlot({ is3D, result, animationSteps }) {
   const [currentStep, setCurrentStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showAnimation, setShowAnimation] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return typeof window !== 'undefined' && document.documentElement.classList.contains('dark');
+  });
   const plotRef = useRef(null);
+
+  // Listen for dark mode changes
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDarkMode(document.documentElement.classList.contains('dark'));
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // Reset animation when result changes
@@ -192,18 +209,40 @@ function VectorPlot({ is3D, result, animationSteps }) {
   };
 
   const axisRange = getAxisRange();
+  const textColor = isDarkMode ? '#f1f5f9' : '#1f2937';
+  const gridColor = isDarkMode ? '#374151' : '#e2e8f0';
+  const zeroLineColor = isDarkMode ? '#555' : '#cbd5e1';
 
   const layout = is3D
     ? {
         autosize: true,
         scene: {
-          xaxis: { range: axisRange, title: 'X' },
-          yaxis: { range: axisRange, title: 'Y' },
-          zaxis: { range: axisRange, title: 'Z' },
+          xaxis: { 
+            range: axisRange, 
+            title: 'X',
+            titlefont: { color: textColor },
+            tickfont: { color: textColor }
+          },
+          yaxis: { 
+            range: axisRange, 
+            title: 'Y',
+            titlefont: { color: textColor },
+            tickfont: { color: textColor }
+          },
+          zaxis: { 
+            range: axisRange, 
+            title: 'Z',
+            titlefont: { color: textColor },
+            tickfont: { color: textColor }
+          },
           aspectmode: 'cube'
         },
         showlegend: true,
-        legend: { x: 0, y: 1 },
+        legend: { 
+          x: 0, 
+          y: 1,
+          font: { color: textColor }
+        },
         margin: { l: 0, r: 0, t: 0, b: 0 },
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)'
@@ -213,21 +252,29 @@ function VectorPlot({ is3D, result, animationSteps }) {
         xaxis: { 
           range: axisRange, 
           title: 'X',
+          titlefont: { color: textColor },
+          tickfont: { color: textColor },
           zeroline: true,
           zerolinewidth: 2,
-          zerolinecolor: '#cbd5e1',
-          gridcolor: '#e2e8f0'
+          zerolinecolor: zeroLineColor,
+          gridcolor: gridColor
         },
         yaxis: { 
           range: axisRange, 
           title: 'Y',
+          titlefont: { color: textColor },
+          tickfont: { color: textColor },
           zeroline: true,
           zerolinewidth: 2,
-          zerolinecolor: '#cbd5e1',
-          gridcolor: '#e2e8f0'
+          zerolinecolor: zeroLineColor,
+          gridcolor: gridColor
         },
         showlegend: true,
-        legend: { x: 0, y: 1 },
+        legend: { 
+          x: 0, 
+          y: 1,
+          font: { color: textColor }
+        },
         margin: { l: 50, r: 50, t: 20, b: 50 },
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
